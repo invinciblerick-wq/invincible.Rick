@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+data/lists/us_csl.csv
+data/lists/sync_meta.json
+data/lists/custom_*.json
+reports/20*/

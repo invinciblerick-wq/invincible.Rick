@@ -1,0 +1,9 @@
+.git
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+.DS_Store
+data/lists/us_csl.csv
+data/lists/sync_meta.json
+reports/20*

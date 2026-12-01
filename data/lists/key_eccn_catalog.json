@@ -1,0 +1,182 @@
+{
+  "metadata": {
+    "title": "台／中／美電子零件與半導體關鍵進出口管制編碼對照表",
+    "version": "2026.12",
+    "sources": [
+      "U.S. BIS Commerce Control List (15 CFR Part 774)",
+      "經濟部國際貿易署 戰略性高科技貨品輸出管制清單 (SHTC)",
+      "中華人民共和國兩用物項出口管制清單 (2024年12月1日施行及後續動態公告)"
+    ],
+    "notes": "本清單為電子零件貿易常見核心編碼快速索引，正式分類仍應以BIS CCATS、經濟部國貿署鑑定諮詢或中國商務部兩用物項目錄為準。"
+  },
+  "codes": [
+    {
+      "code": "3A001",
+      "jurisdiction": "US EAR / TW SHTC / CN Dual-Use",
+      "category": "電子產品 (Electronics) - 設備、配件、零組件",
+      "control_reasons": ["NS", "RS", "MT", "NP", "AT"],
+      "tw_shtc": true,
+      "tw_china_restricted_fab_equip": false,
+      "cn_dual_use_code": "3A001 (兩用物項清單第3類 電子)",
+      "summary_zh": "一般用途積體電路（單晶、混合式、多晶、薄膜、光學、3維積體電路、MMICs）、抗輻射強化積體電路、高規格ADC/DAC、FPGA、微波/毫米波元件等。",
+      "key_specs_note": "依Deloitte簡報第38頁：例如總劑量 5×10^3 Gy(矽)以上、劑量率 5×10^6 Gy(矽)/s以上或中子通量 5×10^13 n/cm^2 以上之抗輻射IC。",
+      "risk_level": "HIGH"
+    },
+    {
+      "code": "3A090",
+      "jurisdiction": "US EAR / TW SHTC",
+      "category": "電子產品 - 先進運算用半導體晶片",
+      "control_reasons": ["RS", "AT"],
+      "tw_shtc": true,
+      "tw_china_restricted_fab_equip": false,
+      "cn_dual_use_code": "對應中國管制關注之先進AI運算晶片範疇（涉及雙向合規衝突）",
+      "summary_zh": "符合特定總處理效能(TPP)及效能密度門檻之先進運算用半導體積體電路／AI晶片（如高階AI GPU/ASIC/加速器）。",
+      "key_specs_note": "適用2024年12月5日BIS擴大之外國直接產品原則(FDPR)與極嚴格De Minimis門檻（特定尖端運算產品源自美國受管制成分無論多少皆受管制）。",
+      "risk_level": "CRITICAL"
+    },
+    {
+      "code": "3A991",
+      "jurisdiction": "US EAR",
+      "category": "電子產品 - 低階或特定規格電子零組件",
+      "control_reasons": ["AT"],
+      "tw_shtc": false,
+      "tw_china_restricted_fab_equip": false,
+      "cn_dual_use_code": "多數未列管，視是否屬軍民兩用或含中國受管制關鍵材料而定",
+      "summary_zh": "僅受反恐(AT)原因管制之電子設備與零組件（如未達3A001門檻之微處理器、記憶體、類比元件）。",
+      "key_specs_note": "輸往Country Group E（伊朗、北韓、敘利亞、古巴）或實體清單/軍事最終使用者(MEU)/WMD用途仍需許可證。",
+      "risk_level": "MEDIUM"
+    },
+    {
+      "code": "3B001",
+      "jurisdiction": "US EAR / TW SHTC / CN Dual-Use",
+      "category": "半導體晶圓製造設備",
+      "control_reasons": ["NS", "RS", "AT"],
+      "tw_shtc": true,
+      "tw_china_restricted_fab_equip": true,
+      "cn_dual_use_code": "3B001 (兩用物項清單第3類 電子生產設備)",
+      "summary_zh": "製造半導體元件或材料之設備（如磊晶、離子植入、蝕刻、CVD/PVD沉積、先進微影設備等）。",
+      "key_specs_note": "屬台灣輸往大陸地區特別管制之「12類半導體晶圓製造設備」核心範疇，亦受BIS 2024.12.5擴大FDPR與SME規則嚴格管制。",
+      "risk_level": "CRITICAL"
+    },
+    {
+      "code": "3B002",
+      "jurisdiction": "US EAR / TW SHTC / CN Dual-Use",
+      "category": "半導體測試設備",
+      "control_reasons": ["NS", "AT"],
+      "tw_shtc": true,
+      "tw_china_restricted_fab_equip": true,
+      "cn_dual_use_code": "3B002 (電子測試設備)",
+      "summary_zh": "特別設計用於測試已完成或未完成半導體元件之測試設備及其專用零組件。",
+      "key_specs_note": "可能落入台灣SHTC對大陸限制之晶圓製造／測試相關設備清單及BIS先進半導體設備規則。",
+      "risk_level": "HIGH"
+    },
+    {
+      "code": "3B090",
+      "jurisdiction": "US EAR / TW SHTC",
+      "category": "特定先進半導體製造設備",
+      "control_reasons": ["RS", "AT"],
+      "tw_shtc": true,
+      "tw_china_restricted_fab_equip": true,
+      "cn_dual_use_code": "3B類對應先進製程設備",
+      "summary_zh": "針對先進製程節點之半導體製造設備、沉積與蝕刻等關鍵機台。",
+      "key_specs_note": "輸往D:5/中國/澳門及受管制實體原則採推定拒絕審查；含美國直接產品即受EAR管轄。",
+      "risk_level": "CRITICAL"
+    },
+    {
+      "code": "3D001 / 3E001",
+      "jurisdiction": "US EAR / TW SHTC / CN Dual-Use",
+      "category": "電子類軟體與技術",
+      "control_reasons": ["NS", "RS", "AT"],
+      "tw_shtc": true,
+      "tw_china_restricted_fab_equip": false,
+      "cn_dual_use_code": "3D001 / 3E001 (電子類軟體與技術)",
+      "summary_zh": "用於開發、生產或使用3A/3B/3C受管制貨品之設計圖、原始碼、PDK、EDA工具或技術資訊。",
+      "key_specs_note": "無形技術以Email傳送、雲端分享、外國伺服器備份或外籍工程師現場指導，皆構成出口／再出口／視為出口或視為再出口（Deloitte案例#1）。",
+      "risk_level": "CRITICAL"
+    },
+    {
+      "code": "4A090 / 4A003",
+      "jurisdiction": "US EAR / TW SHTC",
+      "category": "電腦與先進運算伺服器 (AI Servers)",
+      "control_reasons": ["NS", "RS", "AT"],
+      "tw_shtc": true,
+      "tw_china_restricted_fab_equip": false,
+      "cn_dual_use_code": "4A類 (計算機)",
+      "summary_zh": "含3A090晶片之高階AI伺服器、高效能運算叢集與數位電腦（4A003/4A090）。",
+      "key_specs_note": "Deloitte台灣案例#1與案例#3（DOJ 2026.3起訴）：透過第三地東南亞轉運、換貼標籤或台灣上櫃公司代墊款項規避審查均屬重大違法風險。",
+      "risk_level": "CRITICAL"
+    },
+    {
+      "code": "5A001",
+      "jurisdiction": "US EAR / TW SHTC / CN Dual-Use",
+      "category": "電信系統、設備零組件及配件",
+      "control_reasons": ["NS", "AT"],
+      "tw_shtc": true,
+      "tw_china_restricted_fab_equip": false,
+      "cn_dual_use_code": "5A001 (電信類)",
+      "summary_zh": "耐輻射/EMP、耐低溫(<218K/-55°C)或高溫(>397K/124°C)電信設備、水下通訊系統（聲頻載波非20-60kHz、電磁波<30kHz或400-700nm藍綠雷射等）。",
+      "key_specs_note": "對應Deloitte簡報第38頁台灣軍商兩用清單範例5A001。",
+      "risk_level": "HIGH"
+    },
+    {
+      "code": "5A002 / 5D002 / 5E002",
+      "jurisdiction": "US EAR / TW SHTC / CN Dual-Use",
+      "category": "資訊安全與加密元件/軟體/技術",
+      "control_reasons": ["NS", "EI", "AT"],
+      "tw_shtc": true,
+      "tw_china_restricted_fab_equip": false,
+      "cn_dual_use_code": "5A002 / 5D002 / 5E002 (資訊安全類)",
+      "summary_zh": "具備非標準加密演算法或高強度密碼功能之晶片、網通設備、韌體與原始碼（可能適用ENC許可例外條件）。",
+      "key_specs_note": "台灣進口及中國商用密碼/兩用物項出口亦各自設有加密管制規範。",
+      "risk_level": "HIGH"
+    },
+    {
+      "code": "5A992",
+      "jurisdiction": "US EAR",
+      "category": "大眾市場加密商品/軟體",
+      "control_reasons": ["AT"],
+      "tw_shtc": false,
+      "tw_china_restricted_fab_equip": false,
+      "cn_dual_use_code": "視中國商用密碼進口/出口清單而定",
+      "summary_zh": "符合EAR大眾市場(Mass Market)加密條款之消費性電子、網通產品與軟體。",
+      "key_specs_note": "仍受EAR反恐與最終使用者／制裁名單管制。",
+      "risk_level": "LOW"
+    },
+    {
+      "code": "EAR99",
+      "jurisdiction": "US EAR",
+      "category": "受EAR管轄但未列於CCL清單之貨品",
+      "control_reasons": ["General Prohibitions 4-10 / End-Use / End-User"],
+      "tw_shtc": false,
+      "tw_china_restricted_fab_equip": false,
+      "cn_dual_use_code": "非當然豁免，仍須獨立核對中國兩用物項清單與台灣SHTC/商檢規定",
+      "summary_zh": "低階電子零組件、被動元件、一般連接器等未入CCL之貨品，原則上可NLR直接出口。",
+      "key_specs_note": "例外：輸往禁運國(Country Group E)、實體清單、軍事最終使用者(MEU)或武器研發仍須許可（Deloitte案例#2罰款數百萬美元；案例#4罰款2.52億美元）。",
+      "risk_level": "LOW"
+    },
+    {
+      "code": "CN-DUAL-MAT (1C/3C)",
+      "jurisdiction": "CN Dual-Use",
+      "category": "中國管制之半導體關鍵原料與兩用材料",
+      "control_reasons": ["中國出口管制法", "兩用物項出口管制條例 (2024.12.1)"],
+      "tw_shtc": false,
+      "tw_china_restricted_fab_equip": false,
+      "cn_dual_use_code": "1C / 3C (鎵、鍺、銻、石墨、超硬材料、部分稀土與相關製造設備/技術)",
+      "summary_zh": "自中國大陸出口鎵(Ga)、鍺(Ge)、銻(Sb)、石墨、超硬材料、特定稀土磁材等半導體與電子上游材料，原則須向中國商務部申請兩用物項出口許可證。",
+      "key_specs_note": "對美等特定目的地之管制措施可能隨中美磋商階段性暫停或恢復，出口前務必核對最新商務部與海關總署聯合公告。",
+      "risk_level": "HIGH"
+    },
+    {
+      "code": "CN-DUAL-ROBOT-2026",
+      "jurisdiction": "CN Dual-Use",
+      "category": "部分腿式機器人相關兩用物項 (2026.11公告)",
+      "control_reasons": ["中國兩用物項出口管制條例"],
+      "tw_shtc": false,
+      "tw_china_restricted_fab_equip": false,
+      "cn_dual_use_code": "2026年11月底商務部與海關總署聯合公告（2026年12月29日起生效）",
+      "summary_zh": "具備偵察、排爆等潛在軍民兩用價值之四足或仿生腿式機器人及其關鍵感測／驅動零組件。",
+      "key_specs_note": "自2026年12月29日起自中國出口須申請兩用物項出口許可。",
+      "risk_level": "HIGH"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "jurisdiction": "TW",
+    "list_name": "台灣戰略性高科技貨品出口實體管理名單 (參考樣本與匯入架構)",
+    "authority": "經濟部國際貿易署 (TITA)",
+    "official_url": "https://www.trade.gov.tw/",
+    "last_updated": "2026-12-01",
+    "note": "本檔案提供結構化架構與公開常見參考態樣；企業正式出貨前可於經濟部國際貿易署下載最新名單並透過本系統匯入功能更新，或配合線上即時查核。"
+  },
+  "entities": [
+    {
+      "id": "TW-SHTC-REF-001",
+      "name": "Huawei Technologies Co., Ltd.",
+      "alt_names": ["華為技術有限公司", "Huawei Device", "HiSilicon", "海思半導體"],
+      "country": "CN",
+      "list_type": "台灣戰略性高科技貨品出口實體管理名單 / 主管機關關注對象",
+      "programs": ["SHTC Entity Management List (2025年納入參考公開報導實體)"],
+      "remarks": "與美方實體清單高度重疊之高風險實體，輸出SHTC貨品至該對象原則禁止適用免證優惠且須個案審查。",
+      "source": "MOEA TITA SHTC Reference"
+    },
+    {
+      "id": "TW-SHTC-REF-002",
+      "name": "Semiconductor Manufacturing International Corporation",
+      "alt_names": ["SMIC", "中芯國際集成電路製造有限公司", "中芯國際"],
+      "country": "CN",
+      "list_type": "台灣戰略性高科技貨品出口實體管理名單",
+      "programs": ["SHTC Entity Management List"],
+      "remarks": "涉及先進半導體製程及晶圓製造設備輸往大陸地區管制，須向國貿署申請許可並確認不得涉及12類受管制晶圓製造設備。",
+      "source": "MOEA TITA SHTC Reference"
+    },
+    {
+      "id": "TW-SHTC-REF-003",
+      "name": "Russian Military / Defense Procurement Entities (General Placeholder)",
+      "alt_names": ["俄羅斯國防與軍工相關採購實體"],
+      "country": "RU",
+      "list_type": "輸往俄羅斯及白俄羅斯高科技貨品管制清單對象",
+      "programs": ["TW Russia/Belarus SHTC Ban"],
+      "remarks": "輸往俄羅斯及白俄羅斯之SHTC貨品原則全面從嚴管制（含電子零組件與晶片）。",
+      "source": "MOEA TITA SHTC Reference"
+    },
+    {
+      "id": "TW-SHTC-REF-004",
+      "name": "DPRK (North Korea) State Entities",
+      "alt_names": ["北韓貿易實體", "朝鮮民主主義人民共和國相關機構"],
+      "country": "KP",
+      "list_type": "全面禁止貿易地區",
+      "programs": ["TW North Korea Comprehensive Embargo"],
+      "remarks": "依《戰略性高科技貨品輸出入管理辦法》，北韓屬全面禁止貿易地區，嚴禁任何直接或間接交易。",
+      "source": "MOEA TITA SHTC Reference"
+    }
+  ]
+}

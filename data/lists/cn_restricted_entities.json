@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "jurisdiction": "CN",
+    "list_name": "中國大陸出口管制管控名單、關注名單及不可靠實體清單 (公開參考庫)",
+    "authority": "中華人民共和國商務部 (MOFCOM)",
+    "official_url": "https://www.mofcom.gov.cn/",
+    "last_updated": "2026-12-01",
+    "note": "含《出口管制法》管控名單、關注名單與《不可靠實體清單規定》公開實體參考；實務階段性暫停措施（如2026年11月底公告部分暫停2個月但仍需個案申請）請配合即時官方公告確認。"
+  },
+  "entities": [
+    {
+      "id": "CN-UEL-001",
+      "name": "Lockheed Martin Corporation",
+      "alt_names": ["洛克希德·馬丁公司", "Lockheed Martin Missiles and Fire Control", "Lockheed Martin Aeronautics"],
+      "country": "US",
+      "list_type": "不可靠實體清單 & 出口管制管控名單",
+      "programs": ["Unreliable Entity List", "PRC Dual-Use Control List"],
+      "remarks": "禁止從事與中國有關的進出口活動、禁止對其出口兩用物項、禁止在中國境內新增投資。",
+      "source": "MOFCOM Public Notice"
+    },
+    {
+      "id": "CN-UEL-002",
+      "name": "Raytheon Technologies / RTX Corporation",
+      "alt_names": ["雷神技術公司", "Raytheon Missiles & Defense", "RTX"],
+      "country": "US",
+      "list_type": "不可靠實體清單 & 出口管制管控名單",
+      "programs": ["Unreliable Entity List", "PRC Dual-Use Control List"],
+      "remarks": "禁止從事與中國有關的進出口活動及兩用物項出口／轉移。",
+      "source": "MOFCOM Public Notice"
+    },
+    {
+      "id": "CN-UEL-003",
+      "name": "General Dynamics Land Systems",
+      "alt_names": ["通用動力陸地系統", "General Dynamics"],
+      "country": "US",
+      "list_type": "不可靠實體清單 & 出口管制管控名單",
+      "programs": ["Unreliable Entity List", "PRC Dual-Use Control List"],
+      "remarks": "禁止從事與中國有關的進出口活動及兩用物項供給。",
+      "source": "MOFCOM Public Notice"
+    },
+    {
+      "id": "CN-UEL-004",
+      "name": "Skydio Inc.",
+      "alt_names": ["Skydio"],
+      "country": "US",
+      "list_type": "不可靠實體清單 / 反外國制裁法反制對象",
+      "programs": ["Unreliable Entity List", "Anti-Foreign Sanctions Law"],
+      "remarks": "禁止中國境內組織與個人與其進行相關交易及供應關鍵零組件（含無人機電池、電子零件）。",
+      "source": "MOFCOM / MFA Public Notice"
+    },
+    {
+      "id": "CN-UEL-005",
+      "name": "Dedrone by Axon",
+      "alt_names": ["Dedrone"],
+      "country": "US",
+      "list_type": "不可靠實體清單 (2025年10月列入參考)",
+      "programs": ["Unreliable Entity List"],
+      "remarks": "涉反無人機技術合作而被列入不可靠實體清單，禁止與中國相關進出口活動及數據傳輸（部分實體若有階段性暫停公告仍須嚴格核實是否須申請許可）。",
+      "source": "MOFCOM Public Notice (2025-10)"
+    },
+    {
+      "id": "CN-UEL-006",
+      "name": "TechInsights Inc.",
+      "alt_names": ["TechInsights"],
+      "country": "CA",
+      "list_type": "不可靠實體清單 (2025年10月列入參考)",
+      "programs": ["Unreliable Entity List"],
+      "remarks": "禁止中國境內組織或個人與其進行交易、提供半導體拆解分析樣品或傳輸數據（留意最新公告是否有階段性調整）。",
+      "source": "MOFCOM Public Notice (2025-10)"
+    },
+    {
+      "id": "CN-UEL-007",
+      "name": "PVH Corp.",
+      "alt_names": ["PVH集團", "Calvin Klein", "Tommy Hilfiger"],
+      "country": "US",
+      "list_type": "不可靠實體清單 (2025年2月列入參考)",
+      "programs": ["Unreliable Entity List"],
+      "remarks": "非軍工跨國品牌因供應鏈／新疆議題被列入不可靠實體清單之代表案例，反映合規兩難風險。",
+      "source": "MOFCOM Public Notice (2025-02)"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ear-ccl-compliance-agent
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python3 webapp/server.py --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: AUTO_SYNC_US_CSL
+        value: "1"
