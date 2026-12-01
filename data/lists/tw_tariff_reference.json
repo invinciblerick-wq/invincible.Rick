@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "title": "台灣海關進口稅則與常見電子／電機零件參考稅率表",
+    "authority": "財政部關務署 (Customs Administration, MOF)",
+    "query_portal": "關港貿單一窗口 GC411 (https://portal.sw.nat.gov.tw/)",
+    "notes": "第一欄稅率適用於 WTO 會員國（含中國大陸、美國、日本、韓國、歐盟等）及互惠國原產貨品；實際稅則與稅率仍應以 11 碼 CCC Code 及關務署稅則預先審核核定為準。"
+  },
+  "entries": [
+    {
+      "hs_prefix": "8501.10",
+      "title": "電動機，輸出未超過 37.5 瓦者（微型馬達／20W 馬達）",
+      "keywords": ["馬達", "電動機", "motor", "20w", "微型馬達", "步進馬達", "伺服馬達", "無刷馬達"],
+      "eccn_prefixes": [],
+      "column1_duty_pct": 5.0,
+      "column1_display": "5%（其他細目多為 5%；較大功率無刷直流馬達若歸 8501.51/52 多相交流電動機約 2.5%–5%）",
+      "commodity_tax_note": "無貨物稅（非屬貨物稅條例課稅項目）",
+      "import_reg_hint": "大陸製輸台常見 MW0 / MP1 交錯規範，須查實際 11 碼 CCC Code；一般 20W 非防爆馬達多數免 BSMI，防爆型或附電源器須另核。",
+      "customs_notes": "若為不含電源轉接器之純 20W 電動機，第一欄多為 5%；附帶齒輪箱、驅動板或特殊結構可能影響歸列細目。"
+    },
+    {
+      "hs_prefix": "8525.89",
+      "title": "其他電視攝影機、數位相機及影像攝錄機（含紅外線熱成像儀 Thermal Cameras）",
+      "keywords": ["熱成像", "熱像儀", "紅外線", "thermal", "iray", "infiray", "raytron", "攝影機", "camera"],
+      "eccn_prefixes": ["6A003"],
+      "column1_duty_pct": 0.0,
+      "column1_display": "0%（免關稅）",
+      "commodity_tax_note": "原則無貨物稅（惟若具特定電視／錄放功能須確認）",
+      "import_reg_hint": "大陸貨須查 MW0/MP1；具 Wi-Fi/藍牙無線功能者涉 NCC 電信管制射頻器材規定 (602/C02)。",
+      "customs_notes": "依 HS 國際商品統一分類，紅外線熱成像機多歸入 8525.89，第一欄關稅為 0%，但進口仍須繳納 5% 營業稅與 0.04% 推貿費。"
+    },
+    {
+      "hs_prefix": "8542",
+      "title": "積體電路 (Integrated Circuits, IC / CPU / GPU / AI 晶片 / 記憶體)",
+      "keywords": ["晶片", "ic", "積體電路", "gpu", "cpu", "fpga", "asic", "soc", "記憶體", "dram", "flash", "ai 晶片", "加速卡"],
+      "eccn_prefixes": ["3A001", "3A090", "3A991"],
+      "column1_duty_pct": 0.0,
+      "column1_display": "0%（ITA 資訊科技協定零關稅）",
+      "commodity_tax_note": "無貨物稅",
+      "import_reg_hint": "須核對是否屬台灣 SHTC 或大陸物品 MW0/MP1（例如部分大陸產封裝或特定規格須確認）。",
+      "customs_notes": "積體電路歸列 8542 第一欄皆為 0% 關稅；惟須留意《關稅法》第 29 條是否涉及技術授權權利金或光罩模具協助費應計入完稅價格。"
+    },
+    {
+      "hs_prefix": "8541",
+      "title": "半導體器件、二極體、電晶體、光敏元件及紅外探測器元件",
+      "keywords": ["探測器", "感測器", "detector", "sensor", "二極體", "電晶體", "igbt", "mosfet", "sic", "gan", "晶圓"],
+      "eccn_prefixes": ["6A002"],
+      "column1_duty_pct": 0.0,
+      "column1_display": "0%（ITA 零關稅）",
+      "commodity_tax_note": "無貨物稅",
+      "import_reg_hint": "部分功率元件／光敏元件若為大陸產製，仍須確認 11 碼 CCC 是否落入 MW0/MP1。",
+      "customs_notes": "未裝配為整機攝影機之裸紅外探測器／焦平面陣列 (FPA) 多歸 8541，第一欄關稅為 0%。"
+    },
+    {
+      "hs_prefix": "8471",
+      "title": "自動資料處理機、AI 伺服器及運算主機",
+      "keywords": ["伺服器", "server", "電腦", "主機", "運算", "工作站", "筆電", "平板"],
+      "eccn_prefixes": ["4A003", "4A090"],
+      "column1_duty_pct": 0.0,
+      "column1_display": "0%（ITA 零關稅）",
+      "commodity_tax_note": "無貨物稅",
+      "import_reg_hint": "商用整機多屬 BSMI 應施檢驗項目（電腦／工作站），大陸整機輸台須嚴格查核 MW0/MP1 與資安規範。",
+      "customs_notes": "AI 伺服器與運算主機多歸 8471，第一欄 0% 關稅，進口按完稅價格徵收 5% 營業稅。"
+    },
+    {
+      "hs_prefix": "8486",
+      "title": "專門或主要用於製造半導體晶棒、晶圓、積體電路之機器及設備",
+      "keywords": ["晶圓", "製造設備", "微影", "蝕刻", "沉積", "測試設備", "封裝", "fab"],
+      "eccn_prefixes": ["3B001", "3B002", "3B090"],
+      "column1_duty_pct": 0.0,
+      "column1_display": "0%（半導體設備零關稅）",
+      "commodity_tax_note": "無貨物稅",
+      "import_reg_hint": "多數為 SHTC 核心品項；自台灣輸往大陸受 12 類半導體晶圓製造設備嚴格管制。",
+      "customs_notes": "8486 專章涵蓋晶圓與半導體製程／測試設備，第一欄多為 0%，但常伴隨高價值軟體授權／安裝費之關稅估價 (第 29 條) 核查。"
+    },
+    {
+      "hs_prefix": "8504",
+      "title": "變壓器、靜電式變流器及交換式電源供應器 (Power Supply / UPS)",
+      "keywords": ["電源", "變壓器", "power supply", "psu", "ups", "充電器", "變流器", "gan"],
+      "eccn_prefixes": [],
+      "column1_duty_pct": 0.0,
+      "column1_display": "0%（電源供應器／UPS 多為 0%；部分工業變壓器 0%–1.7%）",
+      "commodity_tax_note": "無貨物稅",
+      "import_reg_hint": "交換式電源供應器、UPS 及無線充電器屬 BSMI 強制應施檢驗品項；大陸貨須查 MW0/MP1。",
+      "customs_notes": "8504.40 電源供應器及變流器第一欄通常為 0%；部分特種電感／變壓器細目為 1.7% 左右。"
+    },
+    {
+      "hs_prefix": "9025.19",
+      "title": "其他溫度計及高溫計（未與其他儀器聯結，含紅外線測溫儀）",
+      "keywords": ["溫度計", "測溫儀", "額溫槍", "體溫計", "高溫計", "thermometer"],
+      "eccn_prefixes": [],
+      "column1_duty_pct": 0.0,
+      "column1_display": "0%（免關稅）",
+      "commodity_tax_note": "無貨物稅",
+      "import_reg_hint": "若屬人體體溫測量或醫療用途，須經衛福部食藥署 (TFDA) 醫療器材查驗登記或專案核准。",
+      "customs_notes": "非醫療工業紅外測溫儀與醫療電子體溫計歸列細目不同，輸入規定差異極大。"
+    },
+    {
+      "hs_prefix": "9027.50",
+      "title": "其他使用光學射線（紫外線、可見光、紅外線）之物理或化學分析儀器",
+      "keywords": ["光學分析", "光譜儀", "紅外分析", "分光光度計"],
+      "eccn_prefixes": [],
+      "column1_duty_pct": 0.0,
+      "column1_display": "0%（免關稅）",
+      "commodity_tax_note": "無貨物稅",
+      "import_reg_hint": "須核對實際功能是否為分析儀器（9027）或單純成像攝影機（8525）。",
+      "customs_notes": "儀器跨 8525 與 9027 歸類常生海關爭議，建議辦理稅則預先審核（關稅法第 36 條之 1）。"
+    },
+    {
+      "hs_prefix": "8517",
+      "title": "電話機、路由器、交換器、網通及無線通訊設備",
+      "keywords": ["路由器", "交換器", "網通", "通訊", "電信", "wifi", "5g", "router", "switch", "modem"],
+      "eccn_prefixes": ["5A001", "5A002", "5A992"],
+      "column1_duty_pct": 0.0,
+      "column1_display": "0%（ITA 零關稅）",
+      "commodity_tax_note": "無貨物稅",
+      "import_reg_hint": "具無線射頻者須 NCC 認證／輸入許可，網通交換器與路由器亦屬 BSMI 應施檢驗項目。",
+      "customs_notes": "5A001/5A002 加密或耐極端環境電信設備同受 SHTC 與 EAR 管制。"
+    },
+    {
+      "hs_prefix": "8507",
+      "title": "蓄電池（含二次鋰離子電池模組／行動電源）",
+      "keywords": ["電池", "鋰電池", "行動電源", "蓄電池", "battery"],
+      "eccn_prefixes": [],
+      "column1_duty_pct": 1.0,
+      "column1_display": "0%–2.5%（視鋰電池細項，常用 1% 作為參考估算）",
+      "commodity_tax_note": "無貨物稅",
+      "import_reg_hint": "3C 二次鋰電池與行動電源屬 BSMI 強制應施檢驗項目，航空運輸亦須符合 UN38.3。",
+      "customs_notes": "部分鋰電池芯或特定電池組第一欄介於 0% 至 2.5%，須依實際 11 碼 CCC 核對。"
+    },
+    {
+      "hs_prefix": "8534 / 8536 / 8543",
+      "title": "印刷電路板 (PCB)、連接器及未列名特定功能電子模組",
+      "keywords": ["pcb", "電路板", "連接器", "接頭", "開關", "電子模組", "被動元件", "電阻", "電容"],
+      "eccn_prefixes": ["EAR99", "3A991"],
+      "column1_duty_pct": 0.0,
+      "column1_display": "0%–2.5%（PCB 與多數被動元件 0%；部分開關／連接器 0%–5%）",
+      "commodity_tax_note": "無貨物稅",
+      "import_reg_hint": "一般電子被動元件與 PCB 多為 EAR99，仍須確認大陸產地輸入規定 MW0/MP1。",
+      "customs_notes": "單純電子零組件多數享 ITA 0% 關稅，部分機電開關與連接器細目介於 1.5%–5%。"
+    }
+  ]
+}

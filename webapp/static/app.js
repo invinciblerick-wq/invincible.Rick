@@ -374,6 +374,35 @@
       })
       .join("");
 
+    // Taiwan Customs Act & Tariff Reference
+    const tf = ev.tw_customs_tariff;
+    if (tf) {
+      const te = tf.tax_estimate || {};
+      const taxTable = te.has_value
+        ? `<div class="table-wrap"><table>
+            <thead><tr><th>稅費試算項目</th><th>計算基礎</th><th>預估金額 (TWD)</th></tr></thead>
+            <tbody>
+              <tr><td>完稅價格基準 (DPV)</td><td class="muted">${escapeHtml(te.dpv_basis_note)}</td><td>NT$ ${Number(te.dpv_twd || 0).toLocaleString()}</td></tr>
+              <tr><td>進口關稅</td><td>第一欄參考稅率 ${escapeHtml(tf.column1_duty_pct)}%</td><td>NT$ ${Number(te.estimated_duty_twd || 0).toLocaleString()}</td></tr>
+              <tr><td>進口營業稅</td><td>(完稅價格 + 關稅) × 5%</td><td>NT$ ${Number(te.estimated_vat_twd || 0).toLocaleString()}</td></tr>
+              <tr><td>推廣貿易服務費</td><td>完稅價格 × 0.04% ${te.tpf_exempt ? "(未逾 NT$100 免徵)" : ""}</td><td>NT$ ${Number(te.estimated_tpf_twd || 0).toLocaleString()}</td></tr>
+              <tr><td><strong>預估進口總稅費</strong></td><td><strong>關稅 + 營業稅 + 推貿費</strong></td><td><strong>NT$ ${Number(te.estimated_total_tax_twd || 0).toLocaleString()}</strong></td></tr>
+            </tbody>
+          </table></div>`
+        : `<div class="muted">輸入離岸／完稅價格後可自動試算預估關稅、5% 營業稅與 0.04% 推貿費。</div>`;
+      const lawList = (tf.customs_law_points || []).map((pt) => `<li>${escapeHtml(pt)}</li>`).join("");
+      $("twTariffBox").innerHTML = `<h3>台灣海關《關稅法》認定與進口稅率試算參考</h3>
+        <div class="jur-card">
+          <div><strong>推估／對應稅則：</strong><code>${escapeHtml(tf.hs_prefix)}</code> — ${escapeHtml(tf.category_title)} <span class="muted">(${escapeHtml(tf.match_method)})</span></div>
+          <div style="margin-top:4px;"><strong>適用欄別與參考稅率：</strong>${escapeHtml(tf.tariff_column)} ｜ <strong>${escapeHtml(tf.column1_display)}</strong></div>
+          <div class="finding-basis" style="margin-top:4px;">${escapeHtml(tf.import_reg_hint)}</div>
+          ${taxTable}
+          <ul style="margin:8px 0 0;padding-left:18px;font-size:12.5px;">${lawList}<li>${escapeHtml(te.de_minimis_note || "")}</li></ul>
+        </div>`;
+    } else {
+      $("twTariffBox").innerHTML = "";
+    }
+
     // Screening summary
     const scr = ev.screening || {};
     const warnHtml = (scr.warnings || []).map((w) => `<div class="pill pill-warn" style="display:block;border-radius:8px;margin-bottom:6px;">${escapeHtml(w)}</div>`).join("");

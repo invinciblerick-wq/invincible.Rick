@@ -98,6 +98,42 @@ def render_markdown_report(
             lines.append(f"{f['detail']}{basis}")
             lines.append("")
 
+    # Taiwan Customs Act & Tariff Reference
+    tariff = evaluation.get("tw_customs_tariff") or {}
+    if tariff:
+        te = tariff.get("tax_estimate") or {}
+        lines.extend(
+            [
+                "## 台灣海關《關稅法》認定與進口稅率試算參考",
+                "",
+                f"- **推估／對應稅則前綴**：`{tariff.get('hs_prefix', '')}` — {tariff.get('category_title', '')}（{tariff.get('match_method', '')}）",
+                f"- **適用稅則欄別**：{tariff.get('tariff_column', '')}",
+                f"- **第一欄參考關稅稅率**：**{tariff.get('column1_display', '')}**",
+                f"- **其他標準進口稅費**：營業稅 **5%**（基數＝完稅價格＋關稅＋貨物稅）｜推廣貿易服務費 **0.04%**（完稅價格 × 0.04%，未逾 NT\\$100 免徵）｜{tariff.get('commodity_tax_note', '')}",
+                f"- **通關提示**：{tariff.get('import_reg_hint', '')}",
+                "",
+            ]
+        )
+        if te.get("has_value"):
+            tpf_note = "（未逾 NT\\$100 免徵）" if te.get("tpf_exempt") else ""
+            lines.extend(
+                [
+                    "| 試算項目 | 計算基礎 / 稅率 | 預估金額 (新台幣) |",
+                    "| :--- | :--- | ---: |",
+                    f"| 完稅價格基準 (DPV) | {te.get('dpv_basis_note', '')} | NT\\$ {te.get('dpv_twd', 0):,} |",
+                    f"| 進口關稅 | 第一欄參考稅率 {tariff.get('column1_duty_pct', 0)}% | NT\\$ {te.get('estimated_duty_twd', 0):,} |",
+                    f"| 進口營業稅 | (完稅價格 + 關稅) × 5% | NT\\$ {te.get('estimated_vat_twd', 0):,} |",
+                    f"| 推廣貿易服務費 | 完稅價格 × 0.04% {tpf_note} | NT\\$ {te.get('estimated_tpf_twd', 0):,} |",
+                    f"| **預估進口總稅費** | **關稅 + 營業稅 + 推貿費** | **NT\\$ {te.get('estimated_total_tax_twd', 0):,}** |",
+                    "",
+                ]
+            )
+        lines.append("### 《關稅法》認定與事前合規要點")
+        for pt in tariff.get("customs_law_points") or []:
+            lines.append(f"- {pt}")
+        lines.append(f"- {te.get('de_minimis_note', '')}")
+        lines.append("")
+
     # Party KYC log
     lines.extend(["## 六、交易對象與物流商名單比對紀錄 (KYC Log)", ""])
     lines.append(

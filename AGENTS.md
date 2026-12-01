@@ -28,6 +28,7 @@
 3. **執行本機程式化比對與規則引擎**：
    - 呼叫 `python3 tools/screening.py --query "<對象名稱>" --role <角色> --json` 進行名單比對（若尚未同步美國官方 CSL，應主動提醒或執行 `--sync-us-csl`）。
    - 將結構化交易 JSON 傳入 `python3 tools/rule_engine.py --input <暫存檔.json>` 取得確定性三地規則判定與紅旗警示。
+   - 凡涉及台灣進口或台灣進出口交易審查，結果必須一併納入**台灣海關《關稅法》稅則認定、完稅價格（含權利金）與參考進口稅率／稅費試算**（關稅、5% 營業稅、0.04% 推貿費）。
    - 若涉及最新即時制裁新聞、對象公開官網／背景查核或最新公告變動，使用 `search_web` 輔助驗證。
 4. **自動產出並歸檔 5 年內控報告**：
    - 每次正式審查結束時，執行 `python3 tools/report_generator.py --input <暫存檔.json>`（可附加 `--ai-notes`），將標準化合規審查報告自動存檔於 `reports/YYYY/` 並更新 `reports/index.json`，以滿足美國 EAR 與台灣 SHTC **至少保存 5 年** 之法遵舉證義務。

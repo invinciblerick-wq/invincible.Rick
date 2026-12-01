@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "case_id": "ECR-20261201-233215-002",
+    "case_title": "自中國大陸進口 20W 微型馬達至台灣合規審查",
+    "review_type": "full_transaction",
+    "overall_risk": "HIGH",
+    "decision": "HOLD / 須先取得出口許可證或完成深化盡職調查",
+    "evaluated_at": "2026-12-01T23:32:15+08:00",
+    "retention_until": "2031-12-01",
+    "eccn": "EAR99",
+    "destination": "TW",
+    "rel_path": "2026/2026-12-01_ECR-20261201-233215-002_自中國大陸進口-20W-微型馬達至台灣合規審查.md",
+    "abs_path": "/Users/rickwu/Library/Mobile Documents/com~apple~CloudDocs/Antigravity projects/EAR CCL/reports/2026/2026-12-01_ECR-20261201-233215-002_自中國大陸進口-20W-微型馬達至台灣合規審查.md"
+  },
+  {
+    "case_id": "ECR-20261201-232617-001",
+    "case_title": "中國銳創（睿創微納／煙台艾睿光電）熱成像出口至台灣合規可行性審查",
+    "review_type": "full_transaction",
+    "overall_risk": "CRITICAL",
+    "decision": "STOP / 禁止或立即暫停交易（不得出貨）",
+    "evaluated_at": "2026-12-01T23:26:17+08:00",
+    "retention_until": "2031-12-01",
+    "eccn": "6A003",
+    "destination": "TW",
+    "rel_path": "2026/2026-12-01_ECR-20261201-232617-001_中國銳創-睿創微納-煙台艾睿光電-熱成像出口至台灣合規可行性審查.md",
+    "abs_path": "/Users/rickwu/Library/Mobile Documents/com~apple~CloudDocs/Antigravity projects/EAR CCL/reports/2026/2026-12-01_ECR-20261201-232617-001_中國銳創-睿創微納-煙台艾睿光電-熱成像出口至台灣合規可行性審查.md"
+  }
+]

@@ -22,6 +22,12 @@ if str(BASE_DIR) not in sys.path:
 from tools import screening
 
 KEY_ECCN_PATH = BASE_DIR / "data" / "lists" / "key_eccn_catalog.json"
+TW_TARIFF_PATH = BASE_DIR / "data" / "lists" / "tw_tariff_reference.json"
+
+WTO_COLUMN1_COUNTRIES = {
+    "CN", "HK", "MO", "US", "TW", "JP", "KR", "SG", "DE", "NL", "GB", "FR",
+    "CA", "AU", "NZ", "IN", "IL", "MY", "TH", "VN", "PH", "ID", "RU",
+}
 
 RISK_ORDER = {"LOW": 0, "MEDIUM": 1, "HIGH": 2, "CRITICAL": 3}
 
@@ -602,11 +608,123 @@ def _evaluate_taiwan_compliance(
                 risk = _max_risk(risk, "CRITICAL")
                 _add_finding(findings, "CRITICAL", f"對象命中台灣 SHTC 管制名單 ({res['query_name']})", m["guidance"], "貿易法第 13 條")
 
+    tariff_info = _evaluate_tw_customs_tariff(item, route)
+    if tw_import_context or dest == "TW":
+        _add_finding(
+            findings,
+            "LOW",
+            f"台灣海關《關稅法》認定與稅率參考：{tariff_info['hs_prefix']}（{tariff_info['column1_display']}）",
+            f"{tariff_info['tariff_column']}；營業稅 5%、推廣貿易服務費 0.04%（未逾 NT$100 免徵）。{tariff_info['customs_notes']}",
+            "關稅法第 21, 29, 36 條之 1 / 海關進口稅則",
+        )
+
     return {
         "risk": risk,
         "tw_involved": True,
         "is_shtc": is_shtc,
         "findings": findings,
+    }
+
+
+def _evaluate_tw_customs_tariff(item: dict[str, Any], route: dict[str, Any]) -> dict[str, Any]:
+    """Match Taiwan Customs Tariff reference rate and compute cascading import tax estimate."""
+    entries: list[dict[str, Any]] = []
+    if TW_TARIFF_PATH.exists():
+        try:
+            entries = json.loads(TW_TARIFF_PATH.read_text(encoding="utf-8")).get("entries", [])
+        except (OSError, json.JSONDecodeError):
+            entries = []
+
+    ccc_clean = str(item.get("ccc_code") or "").strip().replace(".", "").replace("-", "").replace(" ", "")
+    eccn_up = str(item.get("eccn") or "").strip().upper()
+    haystack = f"{item.get('name') or ''} {item.get('description') or ''} {item.get('part_number') or ''}".lower()
+
+    matched: dict[str, Any] | None = None
+    match_method = "預設參考（待確認 11 碼 CCC Code）"
+
+    # 1. Match by CCC Code prefix
+    if ccc_clean:
+        for entry in entries:
+            for pfx in str(entry.get("hs_prefix") or "").split("/"):
+                pfx_clean = pfx.strip().replace(".", "")
+                if pfx_clean and ccc_clean.startswith(pfx_clean):
+                    matched = entry
+                    match_method = f"依 CCC Code 前綴 `{pfx.strip()}` 比對"
+                    break
+            if matched:
+                break
+
+    # 2. Match by ECCN prefix
+    if not matched and eccn_up:
+        for entry in entries:
+            for ep in entry.get("eccn_prefixes") or []:
+                if eccn_up.startswith(ep.upper()):
+                    matched = entry
+                    match_method = f"依美國 ECCN `{eccn_up}` 對應推估"
+                    break
+            if matched:
+                break
+
+    # 3. Match by product keywords
+    if not matched:
+        for entry in entries:
+            if any(kw.lower() in haystack for kw in (entry.get("keywords") or [])):
+                matched = entry
+                match_method = f"依品名關鍵字推估（{entry['hs_prefix']}）"
+                break
+
+    origin = norm_country(item.get("origin_country") or route.get("origin_country"))
+    if origin in WTO_COLUMN1_COUNTRIES or not origin:
+        tariff_column = f"第一欄稅率（適用 WTO 會員及互惠國，含 {origin or 'CN/US/JP/KR'}）"
+    else:
+        tariff_column = f"請確認 {origin} 是否適用第一欄互惠稅率或第三欄（非互惠國一般稅率）"
+
+    hs_prefix = (matched or {}).get("hs_prefix", "8543 / 待核對 11 碼 CCC")
+    title = (matched or {}).get("title", "一般電子／電機零組件或設備（未匹配特定稅則，須依實物規格核對 GC411）")
+    duty_pct = float((matched or {}).get("column1_duty_pct", 0.0))
+    column1_display = (matched or {}).get("column1_display", "0%–5%（依實際 11 碼 CCC Code 認定，暫以 0% 試算）")
+    commodity_tax_note = (matched or {}).get("commodity_tax_note", "原則無貨物稅（應稅品項除外）")
+    import_reg_hint = (matched or {}).get("import_reg_hint", "請至經濟部國貿署系統及關港貿單一窗口 GC411 確認輸入規定。")
+    customs_notes = (matched or {}).get("customs_notes", "實際稅率應以財政部關務署 11 碼 CCC Code 為準。")
+
+    raw_val = float(item.get("cif_value_twd") or item.get("fob_value_twd") or 0.0)
+    dpv_twd = round(raw_val) if raw_val > 0 else 0
+    estimated_duty_twd = round(dpv_twd * duty_pct / 100.0) if dpv_twd > 0 else 0
+    estimated_vat_twd = round((dpv_twd + estimated_duty_twd) * 0.05) if dpv_twd > 0 else 0
+    raw_tpf = round(dpv_twd * 0.0004) if dpv_twd > 0 else 0
+    tpf_exempt = dpv_twd > 0 and raw_tpf < 100
+    estimated_tpf_twd = 0 if tpf_exempt else raw_tpf
+    estimated_total_tax_twd = estimated_duty_twd + estimated_vat_twd + estimated_tpf_twd
+
+    return {
+        "hs_prefix": hs_prefix,
+        "category_title": title,
+        "match_method": match_method,
+        "origin_country": origin or "未填寫",
+        "tariff_column": tariff_column,
+        "column1_duty_pct": duty_pct,
+        "column1_display": column1_display,
+        "vat_pct": 5.0,
+        "tpf_pct": 0.04,
+        "commodity_tax_note": commodity_tax_note,
+        "import_reg_hint": import_reg_hint,
+        "customs_notes": customs_notes,
+        "tax_estimate": {
+            "has_value": dpv_twd > 0,
+            "dpv_twd": dpv_twd,
+            "dpv_basis_note": "以申報金額為完稅價格 (DPV) 試算基準；實務報關須為 CIF（離岸價 + 國際運費 + 保險費 + 關稅法第 29 條應加計權利金/協助費）。",
+            "estimated_duty_twd": estimated_duty_twd,
+            "estimated_vat_twd": estimated_vat_twd,
+            "estimated_tpf_twd": estimated_tpf_twd,
+            "tpf_exempt": tpf_exempt,
+            "estimated_total_tax_twd": estimated_total_tax_twd,
+            "de_minimis_note": "完稅價格在新台幣 2,000 元以下者原則免徵關稅與營業稅（同收件人半年度限 6 次）。",
+        },
+        "customs_law_points": [
+            "《關稅法》第 29 條（完稅價格與權利金）：完稅價格以交易價格為基礎並採 CIF 計算；買方支付與進口貨物有關之專利/商標/技術權利金及免費提供模具設計協助費，均須加計計稅。",
+            "《進口貨物原產地認定標準》：原則以完全生產或「實質轉型」（稅則前 6 碼變更或附加價值率 >= 35%）認定原產地；注意台灣海關「實質轉型」不等於美國 EAR 豁免。",
+            "《關稅法》第 21 條及第 36 條之 1（預先審核）：海關有權查核估價與原產地；建議高價值或具爭議貨物於進口前向關務署申請「進口貨物稅則預先審核」與「估價預先審核」，並於關港貿單一窗口 GC411 查核 11 碼 CCC Code。",
+        ],
     }
 
 
@@ -759,10 +877,11 @@ def evaluate_compliance(
             "禁止未揭露之第三方代墊款項與代採購架構，必須穿透審查真實最終買受人與資金來源。",
         )
 
-    # 3. Evaluate all 3 jurisdictions
+    # 3. Evaluate all 3 jurisdictions + Taiwan Customs Act tariff reference
     us_res = _evaluate_us_compliance(item, route, parties, controls, screen_res, red_flags, actions)
     tw_res = _evaluate_taiwan_compliance(item, route, parties, controls, screen_res, actions)
     cn_res = _evaluate_china_compliance(item, route, parties, screen_res, us_res, actions)
+    tw_customs_tariff = _evaluate_tw_customs_tariff(item, route)
 
     # 4. Compute overall risk and decision
     overall_risk = _max_risk(us_res["risk"], _max_risk(tw_res["risk"], cn_res["risk"]))
@@ -805,6 +924,7 @@ def evaluate_compliance(
             "TW": tw_res,
             "CN": cn_res,
         },
+        "tw_customs_tariff": tw_customs_tariff,
         "screening": screen_res,
         "action_checklist": dedup_actions,
         "deadlines_alert": [

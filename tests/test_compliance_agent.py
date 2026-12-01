@@ -416,6 +416,71 @@ class ComplianceAgentTests(unittest.TestCase):
             httpd.shutdown()
             httpd.server_close()
 
+    def test_15_taiwan_customs_tariff_calculation(self) -> None:
+        # 1. 20W motor (8501.10 -> 5% duty, FOB 100,000 TWD)
+        res_motor = rule_engine.evaluate_compliance(
+            {
+                "case_title": "20W Motor Tariff Check",
+                "item": {
+                    "name": "20W 微型馬達",
+                    "eccn": "EAR99",
+                    "ccc_code": "8501.10.90.00-7",
+                    "origin_country": "CN",
+                    "fob_value_twd": 100000,
+                    "tw_import_code": "MP1",
+                },
+                "route": {"origin_country": "CN", "export_from_country": "CN", "destination_country": "TW", "activities": ["import_to_tw"]},
+                "parties": [],
+            },
+            lists_dir=self.lists_dir,
+        )
+        tf_m = res_motor["tw_customs_tariff"]
+        self.assertEqual(tf_m["hs_prefix"], "8501.10")
+        self.assertEqual(tf_m["column1_duty_pct"], 5.0)
+        te_m = tf_m["tax_estimate"]
+        self.assertEqual(te_m["estimated_duty_twd"], 5000)
+        self.assertEqual(te_m["estimated_vat_twd"], 5250)
+        self.assertTrue(te_m["tpf_exempt"])
+        self.assertEqual(te_m["estimated_tpf_twd"], 0)
+
+        # 2. Thermal camera (8525.89 -> 0% duty, FOB 1,000,000 TWD)
+        res_cam = rule_engine.evaluate_compliance(
+            {
+                "case_title": "Thermal Camera Tariff Check",
+                "item": {
+                    "name": "紅外線熱成像儀",
+                    "eccn": "6A003",
+                    "origin_country": "CN",
+                    "fob_value_twd": 1000000,
+                },
+                "route": {"origin_country": "CN", "export_from_country": "CN", "destination_country": "TW", "activities": ["import_to_tw"]},
+                "parties": [],
+            },
+            lists_dir=self.lists_dir,
+        )
+        tf_c = res_cam["tw_customs_tariff"]
+        self.assertEqual(tf_c["hs_prefix"], "8525.89")
+        self.assertEqual(tf_c["column1_duty_pct"], 0.0)
+        te_c = tf_c["tax_estimate"]
+        self.assertEqual(te_c["estimated_duty_twd"], 0)
+        self.assertEqual(te_c["estimated_vat_twd"], 50000)
+        self.assertEqual(te_c["estimated_tpf_twd"], 400)
+
+        # 3. AI Chip (3A090 -> 8542, 0% duty) + Markdown report rendering
+        res_ic = rule_engine.evaluate_compliance(
+            {
+                "case_title": "AI Chip Tariff Check",
+                "item": {"name": "AI GPU", "eccn": "3A090", "origin_country": "US", "fob_value_twd": 500000},
+                "route": {"origin_country": "US", "export_from_country": "US", "destination_country": "TW", "activities": ["import_to_tw"]},
+                "parties": [],
+            },
+            lists_dir=self.lists_dir,
+        )
+        self.assertEqual(res_ic["tw_customs_tariff"]["hs_prefix"], "8542")
+        self.assertEqual(res_ic["tw_customs_tariff"]["column1_duty_pct"], 0.0)
+        md = report_generator.render_markdown_report(res_ic, {"item": {}, "route": {}, "parties": []}, case_id="TEST-TARIFF")
+        self.assertIn("台灣海關《關稅法》認定與進口稅率試算參考", md)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
