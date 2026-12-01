@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台／中／美 進出口管制合規審查中心</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">EAR · SHTC · DUAL-USE</div>
+      <div>
+        <h1>台／中／美 進出口管制合規審查中心</h1>
+        <p class="subtitle">電子零件分類、跨境商務模式、制裁名單 KYC 與 5 年內控留存系統</p>
+      </div>
+    </div>
+    <div class="header-status">
+      <span id="cslStatusPill" class="pill pill-warn">美國 CSL：檢查中...</span>
+      <span id="reportCountPill" class="pill pill-neutral">5 年歸檔：0 件</span>
+      <button id="openAiKeyBtn" class="btn btn-outline btn-sm">Gemini AI 設定</button>
+    </div>
+  </header>
+
+  <div class="deadline-banner">
+    <strong>法規重要時程提醒：</strong>
+    <span>2026-12-29 中國腿式機器人兩用管制生效</span> ·
+    <span>2026-12-31 美 BIS 半導體白名單申請截止</span> ·
+    <span>2027-01-11 美 BIS 50% 關聯公司規則與 Red Flag 29 預計重新生效</span>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="review">1. 合規綜合審查</button>
+    <button class="tab" data-tab="screening">2. 制裁名單 KYC 比對</button>
+    <button class="tab" data-tab="kb">3. 三地法規與編碼庫</button>
+    <button class="tab" data-tab="archive">4. 5 年內控歸檔庫</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: REVIEW -->
+    <section id="tab-review" class="tab-panel active">
+      <div class="preset-bar">
+        <span class="preset-label">快速載入實務測試案例：</span>
+        <button class="btn btn-sm btn-ghost" data-preset="ai_chip_50pct">案例 A：3A090 AI 晶片經台轉陸＋50%關聯股東</button>
+        <button class="btn btn-sm btn-ghost" data-preset="ear99_korea_st">案例 B：EAR99 設備韓國組裝主張實質轉型</button>
+        <button class="btn btn-sm btn-ghost" data-preset="cn_to_tw_mw0">案例 C：大陸零件輸入台灣 (MW0/BSMI/兩用原料)</button>
+        <button class="btn btn-sm btn-ghost" data-preset="deemed_email">案例 D：設計圖 Email 傳輸與外國伺服器備份</button>
+      </div>
+
+      <div class="split-grid">
+        <form id="reviewForm" class="card form-card">
+          <h2>交易要素與商務模式輸入</h2>
+
+          <div class="form-row two-col">
+            <label>案件標題
+              <input type="text" id="caseTitle" placeholder="例如：高階 AI 加速卡出口新加坡再轉運" required />
+            </label>
+            <label>審查類型
+              <select id="reviewType">
+                <option value="full_transaction">完整跨境交易審查</option>
+                <option value="component">單一電子零件／BOM 分類審查</option>
+                <option value="business_model">商務模式／供應鏈架構審查</option>
+              </select>
+            </label>
+          </div>
+
+          <h3>貨品／技術資訊</h3>
+          <div class="form-row two-col">
+            <label>品名／技術說明
+              <input type="text" id="itemName" placeholder="例如：AI GPU 模組 / 電源供應器 / 設計圖" />
+            </label>
+            <label>料號 (Part Number)
+              <input type="text" id="partNumber" placeholder="例如：NV-H200-MOD" />
+            </label>
+          </div>
+          <div class="form-row three-col">
+            <label>物項類型
+              <select id="itemType">
+                <option value="commodity">商品 (Commodity)</option>
+                <option value="technology">技術／設計圖 (Technology)</option>
+                <option value="software">軟體／韌體 (Software)</option>
+              </select>
+            </label>
+            <label>美國 ECCN / EAR99
+              <input type="text" id="eccn" placeholder="3A090 / 3A001 / 3B001 / EAR99" value="3A090" />
+            </label>
+            <label>台灣 11 碼 CCC Code
+              <input type="text" id="cccCode" placeholder="例如：8542.31.00.00-1" />
+            </label>
+          </div>
+          <div class="form-row three-col">
+            <label>貨品原產地
+              <input type="text" id="originCountry" placeholder="US / TW / CN / KR" value="US" />
+            </label>
+            <label>美國受管制成分占比 (%)
+              <input type="number" id="usPct" min="0" max="100" step="0.1" value="0" />
+            </label>
+            <label>離岸價格 FOB (新台幣)
+              <input type="number" id="fobTwd" min="0" step="1000" value="500000" />
+            </label>
+          </div>
+          <div class="form-row two-col">
+            <label>中國兩用物項編碼（如有）
+              <input type="text" id="cnDualUseCode" placeholder="例如：3A001 / 1C" />
+            </label>
+            <label>台灣大陸輸入規定（陸貨輸台適用）
+              <select id="twImportCode">
+                <option value="NONE">不適用（非陸貨輸台）</option>
+                <option value="UNKNOWN">未知（待查 CCC Code）</option>
+                <option value="MW0">MW0（不准輸入）</option>
+                <option value="MP1">MP1（有條件准許輸入）</option>
+              </select>
+            </label>
+          </div>
+
+          <h3>跨境路線與商務行為</h3>
+          <div class="form-row four-col">
+            <label>實際起運國
+              <input type="text" id="exportFrom" value="TW" />
+            </label>
+            <label>中轉／組裝地 (逗號分隔)
+              <input type="text" id="transitCountries" placeholder="KR, SG" />
+            </label>
+            <label>目的國
+              <input type="text" id="destCountry" value="CN" />
+            </label>
+            <label>最終使用國
+              <input type="text" id="endUserCountry" value="CN" />
+            </label>
+          </div>
+
+          <div class="checkbox-grid">
+            <label><input type="checkbox" id="usesUsTech" /> 使用美國技術/軟體製造 (FDPR)</label>
+            <label><input type="checkbox" id="incorpUsDp" /> 嵌入美國直接產品 (2024.12.5 規則)</label>
+            <label><input type="checkbox" id="isAdvComputing" /> 先進運算／半導體製造設備</label>
+            <label><input type="checkbox" id="substTrans" /> 主張「實質轉型」排除美國管制</label>
+            <label><input type="checkbox" id="actDeemed" /> 含 Email 寄圖／外國伺服器／視為出口</label>
+            <label><input type="checkbox" id="actTransship" /> 第三地轉運／換標／代墊款項</label>
+            <label><input type="checkbox" id="actImportTw" /> 涉及輸入台灣境內</label>
+            <label><input type="checkbox" id="isBsmiIt" /> 屬 BSMI 應施檢驗電子資訊品項</label>
+            <label><input type="checkbox" id="hasUflpa" /> 含新疆產地或 UFLPA 實體清單原料</label>
+            <label><input type="checkbox" id="hasCnMat" /> 含中國管制原料 (鎵/鍺/銻/石墨/稀土)</label>
+            <label><input type="checkbox" id="isCfiustid" /> 涉美國 TID 關鍵技術公司投資 (CFIUS)</label>
+            <label><input type="checkbox" id="isItar" /> 屬軍規／國防貨品 (ITAR)</label>
+            <label><input type="checkbox" id="orderAlias" /> 曾以別名／縮寫或合併訂單處理</label>
+            <label><input type="checkbox" id="falseDocs" /> 曾更換標籤或提供不實用途外觀</label>
+          </div>
+
+          <h3>交易對象與物流業者</h3>
+          <div id="partiesContainer"></div>
+          <button type="button" id="addPartyBtn" class="btn btn-sm btn-outline">+ 新增對象／物流商</button>
+
+          <div class="form-actions">
+            <label class="inline-check"><input type="checkbox" id="saveReportCheck" checked /> 審查後自動歸檔至 5 年內控庫 (`reports/`)</label>
+            <button type="submit" class="btn btn-primary">執行三地合規審查</button>
+          </div>
+        </form>
+
+        <div class="card result-card">
+          <div class="result-header">
+            <h2>審查結果報告</h2>
+            <div class="result-tools">
+              <button id="aiAnalyzeBtn" class="btn btn-sm btn-outline" disabled>Gemini AI 深度分析</button>
+              <button id="downloadMdBtn" class="btn btn-sm btn-outline" disabled>下載 Markdown</button>
+              <button id="printBtn" class="btn btn-sm btn-outline" disabled>列印 / 另存 PDF</button>
+            </div>
+          </div>
+
+          <div id="resultEmpty" class="empty-state">
+            請於左側填寫電子零件與商務模式資訊（或點選上方預設實務案例），點擊「執行三地合規審查」。
+          </div>
+
+          <div id="resultContent" class="hidden">
+            <div id="verdictBanner" class="verdict-banner"></div>
+            <div id="savedBanner" class="saved-banner hidden"></div>
+            <div id="redFlagsBox" class="section-box"></div>
+            <div id="jurisdictionsGrid" class="jur-grid"></div>
+            <div id="screeningSummaryBox" class="section-box"></div>
+            <div id="checklistBox" class="section-box"></div>
+            <div id="aiAnalysisBox" class="section-box hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCREENING -->
+    <section id="tab-screening" class="tab-panel">
+      <div class="split-grid">
+        <div class="card">
+          <h2>批次名單比對 (US CSL / 台灣 SHTC / 中國管制與不可靠實體)</h2>
+          <p class="muted">請每行輸入一個公司、個人或物流業者名稱（建議優先輸入英文正式全名，亦可輸入中文或別名）。</p>
+          <label>對象角色
+            <select id="screenRole">
+              <option value="buyer">買方 (Buyer)</option>
+              <option value="end_user">最終使用者 (End User)</option>
+              <option value="logistics">物流／報關／轉運業者 (Logistics - 簡報第14頁高風險)</option>
+              <option value="shareholder">上層股東 (Shareholder - 50%規則)</option>
+              <option value="supplier">上游供應商 (Supplier)</option>
+            </select>
+          </label>
+          <label>對象清單（每行一筆）
+            <textarea id="screenInput" rows="8" placeholder="Huawei Technologies Co., Ltd.&#10;Lockheed Martin Corporation&#10;TechInsights Inc.&#10;TSMC"></textarea>
+          </label>
+          <div class="form-actions">
+            <button id="runScreenBtn" class="btn btn-primary">執行比對</button>
+            <button id="syncCslBtn" class="btn btn-outline">線上同步美國官方 CSL 名單</button>
+          </div>
+
+          <hr />
+          <h3>匯入自訂／官方更新名單 (CSV / JSON)</h3>
+          <div class="form-row two-col">
+            <label>所屬法域
+              <select id="importJur">
+                <option value="TW">台灣 SHTC 實體管理名單 (TW)</option>
+                <option value="CN">中國管控／關注／不可靠清單 (CN)</option>
+                <option value="US">美國補充電子名單 (US)</option>
+                <option value="OTHER">內部黑名單 (OTHER)</option>
+              </select>
+            </label>
+            <label>選擇檔案 (.csv / .json)
+              <input type="file" id="importListFile" accept=".csv,.tsv,.json" />
+            </label>
+          </div>
+          <button id="importListBtn" class="btn btn-sm btn-outline">匯入名單至本機資料庫</button>
+          <div id="listMgmtMsg" class="muted"></div>
+        </div>
+
+        <div class="card">
+          <h2>比對結果</h2>
+          <div id="screenResultsBox" class="empty-state">尚未執行比對。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KNOWLEDGE BASE -->
+    <section id="tab-kb" class="tab-panel">
+      <div class="card">
+        <h2>電子零件／半導體核心管制編碼速查 (ECCN / SHTC / 中國兩用)</h2>
+        <input type="text" id="eccnSearch" placeholder="搜尋編碼或關鍵字（例如：3A090, 晶圓, 鎵, 5A001, EAR99）..." />
+        <div id="eccnTableWrap" class="table-wrap"></div>
+      </div>
+
+      <div class="card kb-reader">
+        <div class="kb-sidebar" id="kbList"></div>
+        <div class="kb-content" id="kbArticleBody">請從左側選擇法規文件閱讀。</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARCHIVE -->
+    <section id="tab-archive" class="tab-panel">
+      <div class="card">
+        <div class="result-header">
+          <h2>5 年合規內控留存歸檔庫 (`reports/`)</h2>
+          <button id="refreshArchiveBtn" class="btn btn-sm btn-outline">重新整理</button>
+        </div>
+        <div id="archiveTableWrap" class="table-wrap"></div>
+      </div>
+      <div id="archivePreviewCard" class="card hidden">
+        <div class="result-header">
+          <h3 id="archivePreviewTitle">報告預覽</h3>
+          <button id="archiveDownloadBtn" class="btn btn-sm btn-outline">下載報告 (.md)</button>
+        </div>
+        <pre id="archivePreviewBody" class="md-pre"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Gemini API Key Modal -->
+  <div id="aiKeyModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>設定 Gemini AI API Key（選用）</h3>
+      <p class="muted">本系統核心規則審查與名單比對可 100% 離線在本機執行。若需啟用 Gemini AI 針對複雜商務模式撰寫深度法律風險補充分析，請輸入 API Key（僅暫存於瀏覽器 localStorage）。</p>
+      <label>Gemini API Key
+        <input type="password" id="geminiKeyInput" placeholder="AIza..." />
+      </label>
+      <label>模型名稱
+        <input type="text" id="geminiModelInput" value="gemini-2.5-flash" />
+      </label>
+      <div class="form-actions">
+        <button id="closeAiModalBtn" class="btn btn-ghost">取消</button>
+        <button id="saveAiKeyBtn" class="btn btn-primary">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

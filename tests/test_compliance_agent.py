@@ -369,6 +369,39 @@ class ComplianceAgentTests(unittest.TestCase):
             httpd.shutdown()
             httpd.server_close()
 
+    def test_14_vercel_entrypoint_and_runtime_paths(self) -> None:
+        from http.server import BaseHTTPRequestHandler
+        from api import index as vercel_index
+
+        self.assertTrue(issubclass(vercel_index.handler, BaseHTTPRequestHandler))
+
+        orig_lists = screening.LISTS_DIR
+        orig_reports = report_generator.REPORTS_DIR
+        try:
+            screening.LISTS_DIR = self.lists_dir
+            reports_tmp = self.tmpdir / "vercel_reports"
+            report_generator.REPORTS_DIR = reports_tmp
+
+            status = screening.get_sync_status()
+            self.assertTrue(status["us_csl_synced"])
+
+            ev = rule_engine.evaluate_compliance(
+                {
+                    "case_title": "Runtime Redirect Check",
+                    "item": {"name": "IC", "eccn": "EAR99", "origin_country": "TW"},
+                    "route": {"export_from_country": "TW", "destination_country": "JP"},
+                    "parties": [{"name": "Bad Chip Corp", "role": "buyer", "country": "CN"}],
+                }
+            )
+            self.assertEqual(ev["overall_risk"], "CRITICAL")
+
+            saved = report_generator.save_compliance_report(ev, {"item": {}, "route": {}, "parties": []})
+            self.assertTrue(Path(saved["report_path"]).is_relative_to(reports_tmp))
+            self.assertEqual(len(report_generator.list_reports()), 1)
+        finally:
+            screening.LISTS_DIR = orig_lists
+            report_generator.REPORTS_DIR = orig_reports
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

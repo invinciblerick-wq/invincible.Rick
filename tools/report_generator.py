@@ -145,9 +145,10 @@ def save_compliance_report(
     evaluation: dict[str, Any],
     payload: dict[str, Any],
     ai_analysis: str = "",
-    reports_dir: Path = REPORTS_DIR,
+    reports_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Save report Markdown to reports/YYYY/ and update reports/index.json."""
+    reports_dir = reports_dir or REPORTS_DIR
     reports_dir.mkdir(parents=True, exist_ok=True)
     now = dt.datetime.now(dt.timezone.utc).astimezone()
     year_dir = reports_dir / now.strftime("%Y")
@@ -199,7 +200,8 @@ def save_compliance_report(
     }
 
 
-def list_reports(reports_dir: Path = REPORTS_DIR) -> list[dict[str, Any]]:
+def list_reports(reports_dir: Path | None = None) -> list[dict[str, Any]]:
+    reports_dir = reports_dir or REPORTS_DIR
     index_path = reports_dir / "index.json"
     if not index_path.exists():
         return []
@@ -210,7 +212,8 @@ def list_reports(reports_dir: Path = REPORTS_DIR) -> list[dict[str, Any]]:
         return []
 
 
-def get_report_content(case_id: str, reports_dir: Path = REPORTS_DIR) -> dict[str, Any] | None:
+def get_report_content(case_id: str, reports_dir: Path | None = None) -> dict[str, Any] | None:
+    reports_dir = reports_dir or REPORTS_DIR
     for entry in list_reports(reports_dir=reports_dir):
         if entry.get("case_id") == case_id:
             p = reports_dir / entry["rel_path"]

@@ -68,8 +68,9 @@ def _save_json(path: Path, data: Any) -> None:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
-def get_sync_status(lists_dir: Path = LISTS_DIR) -> dict[str, Any]:
+def get_sync_status(lists_dir: Path | None = None) -> dict[str, Any]:
     """Return current status of local watchlist files."""
+    lists_dir = lists_dir or LISTS_DIR
     us_csl_path = lists_dir / "us_csl.csv"
     meta_path = lists_dir / "sync_meta.json"
     tw_path = lists_dir / "tw_shtc_entities.json"
@@ -100,8 +101,9 @@ def get_sync_status(lists_dir: Path = LISTS_DIR) -> dict[str, Any]:
     }
 
 
-def sync_us_csl(dest_path: Path = US_CSL_CSV_PATH, timeout: int = 45) -> dict[str, Any]:
+def sync_us_csl(dest_path: Path | None = None, timeout: int = 45) -> dict[str, Any]:
     """Download the official U.S. Consolidated Screening List CSV."""
+    dest_path = dest_path or US_CSL_CSV_PATH
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(
         US_CSL_CSV_URL,
@@ -149,9 +151,10 @@ def sync_us_csl(dest_path: Path = US_CSL_CSV_PATH, timeout: int = 45) -> dict[st
 def import_custom_list(
     file_path: str | Path,
     jurisdiction: str,
-    lists_dir: Path = LISTS_DIR,
+    lists_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Import a user-supplied CSV or JSON watchlist into data/lists/custom_<jurisdiction>.json."""
+    lists_dir = lists_dir or LISTS_DIR
     src = Path(file_path)
     if not src.exists():
         return {"ok": False, "error": f"找不到檔案: {src}"}
@@ -230,7 +233,8 @@ def import_custom_list(
     return {"ok": True, "path": str(dest), "imported_count": len(records), "jurisdiction": jur}
 
 
-def _load_all_entries(lists_dir: Path = LISTS_DIR) -> list[dict[str, Any]]:
+def _load_all_entries(lists_dir: Path | None = None) -> list[dict[str, Any]]:
+    lists_dir = lists_dir or LISTS_DIR
     entries: list[dict[str, Any]] = []
 
     us_csl_path = lists_dir / "us_csl.csv"
@@ -356,9 +360,10 @@ def _classify_list_severity(entry: dict[str, Any], role: str) -> tuple[str, str]
 def screen_entities(
     queries: list[dict[str, Any]],
     threshold: float = 0.78,
-    lists_dir: Path = LISTS_DIR,
+    lists_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Screen a list of party dicts [{name, role, country?}] against local watchlists."""
+    lists_dir = lists_dir or LISTS_DIR
     status = get_sync_status(lists_dir=lists_dir)
     entries = _load_all_entries(lists_dir=lists_dir)
 

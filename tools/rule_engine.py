@@ -705,9 +705,10 @@ def _evaluate_china_compliance(
 
 def evaluate_compliance(
     payload: dict[str, Any],
-    lists_dir: Path = screening.LISTS_DIR,
+    lists_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Run full tri-jurisdiction compliance assessment and return structured verdict."""
+    lists_dir = lists_dir or screening.LISTS_DIR
     item = payload.get("item") or {}
     route = payload.get("route") or {}
     parties = payload.get("parties") or []
