@@ -370,14 +370,26 @@ class ComplianceAgentTests(unittest.TestCase):
             httpd.server_close()
 
     def test_14_vercel_entrypoint_and_runtime_paths(self) -> None:
-        from http.server import BaseHTTPRequestHandler
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
         from api import index as vercel_index
 
         self.assertTrue(issubclass(vercel_index.handler, BaseHTTPRequestHandler))
 
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), vercel_index.handler)
+        port = httpd.server_address[1]
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+
         orig_lists = screening.LISTS_DIR
         orig_reports = report_generator.REPORTS_DIR
         try:
+            with urllib.request.urlopen(
+                f"http://127.0.0.1:{port}/api/index.py?__vercel_path=/api/health"
+            ) as r:
+                self.assertEqual(r.status, 200)
+                health = json.loads(r.read().decode("utf-8"))
+                self.assertTrue(health["ok"])
+
             screening.LISTS_DIR = self.lists_dir
             reports_tmp = self.tmpdir / "vercel_reports"
             report_generator.REPORTS_DIR = reports_tmp
@@ -401,6 +413,8 @@ class ComplianceAgentTests(unittest.TestCase):
         finally:
             screening.LISTS_DIR = orig_lists
             report_generator.REPORTS_DIR = orig_reports
+            httpd.shutdown()
+            httpd.server_close()
 
 
 if __name__ == "__main__":

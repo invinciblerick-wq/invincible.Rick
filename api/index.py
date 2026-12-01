@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import shutil
 import sys
+import urllib.parse
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -50,4 +51,22 @@ configure_serverless_storage()
 class handler(ComplianceHandler):
     """Vercel expects an exported `handler` subclass of BaseHTTPRequestHandler."""
 
-    pass
+    def _restore_vercel_path(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        params = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
+        restored = params.pop("__vercel_path", None)
+        if restored and restored[0]:
+            remaining_qs = urllib.parse.urlencode(params, doseq=True)
+            self.path = f"{restored[0]}?{remaining_qs}" if remaining_qs else restored[0]
+
+    def do_HEAD(self) -> None:
+        self._restore_vercel_path()
+        super().do_HEAD()
+
+    def do_GET(self) -> None:
+        self._restore_vercel_path()
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        self._restore_vercel_path()
+        super().do_POST()
